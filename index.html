@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElectIQ — Election Process Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/timeline.css" />
+  <link rel="stylesheet" href="css/chat.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-mark">⬡</span>
+      <span class="logo-text">ElectIQ</span>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-tab="home" onclick="App.switchTab('home', this)">
+        <span class="nav-icon">⌂</span><span>Overview</span>
+      </button>
+      <button class="nav-item" data-tab="timeline" onclick="App.switchTab('timeline', this)">
+        <span class="nav-icon">◎</span><span>Timeline</span>
+      </button>
+      <button class="nav-item" data-tab="concepts" onclick="App.switchTab('concepts', this)">
+        <span class="nav-icon">◈</span><span>Key Concepts</span>
+      </button>
+      <button class="nav-item" data-tab="systems" onclick="App.switchTab('systems', this)">
+        <span class="nav-icon">◐</span><span>Voting Systems</span>
+      </button>
+      <button class="nav-item" data-tab="faq" onclick="App.switchTab('faq', this)">
+        <span class="nav-icon">◇</span><span>FAQ</span>
+      </button>
+      <button class="nav-item" data-tab="chat" onclick="App.switchTab('chat', this)">
+        <span class="nav-icon">◉</span><span>Ask AI</span>
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <p>Free & non-partisan</p>
+    </div>
+  </aside>
+
+  <!-- Mobile Top Bar -->
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" onclick="App.toggleSidebar()">☰</button>
+    <span class="mobile-logo">⬡ ElectIQ</span>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content" id="main-content">
+
+    <!-- HOME TAB -->
+    <section class="tab-section active" id="tab-home">
+      <div class="hero">
+        <div class="hero-badge">Your Civic Education Hub</div>
+        <h1 class="hero-title">Understanding <em>Elections</em></h1>
+        <p class="hero-subtitle">From registration to results — explore the complete democratic process through interactive guides, timelines, and an AI assistant ready to answer your questions.</p>
+        <div class="hero-cta">
+          <button class="btn-primary" onclick="App.switchTab('timeline', document.querySelector('[data-tab=timeline]'))">Explore Timeline →</button>
+          <button class="btn-secondary" onclick="App.switchTab('chat', document.querySelector('[data-tab=chat]'))">Ask AI Assistant</button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-num">9</div>
+          <div class="stat-label">Election stages</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">8</div>
+          <div class="stat-label">Key concepts</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">4</div>
+          <div class="stat-label">Voting systems</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">AI</div>
+          <div class="stat-label">Powered assistant</div>
+        </div>
+      </div>
+
+      <div class="quick-nav-grid">
+        <div class="qnav-card" onclick="App.switchTab('timeline', document.querySelector('[data-tab=timeline]'))">
+          <div class="qnav-icon">◎</div>
+          <h3>Election Timeline</h3>
+          <p>Step-by-step walkthrough from candidate filing to inauguration.</p>
+        </div>
+        <div class="qnav-card" onclick="App.switchTab('concepts', document.querySelector('[data-tab=concepts]'))">
+          <div class="qnav-icon">◈</div>
+          <h3>Key Concepts</h3>
+          <p>Understand gerrymandering, ballots, primaries, and more.</p>
+        </div>
+        <div class="qnav-card" onclick="App.switchTab('systems', document.querySelector('[data-tab=systems]'))">
+          <div class="qnav-icon">◐</div>
+          <h3>Voting Systems</h3>
+          <p>Compare FPTP, proportional, ranked-choice, and hybrid systems.</p>
+        </div>
+        <div class="qnav-card" onclick="App.switchTab('chat', document.querySelector('[data-tab=chat]'))">
+          <div class="qnav-icon">◉</div>
+          <h3>Ask the AI</h3>
+          <p>Get instant answers to any election question from our AI guide.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE TAB -->
+    <section class="tab-section" id="tab-timeline">
+      <div class="section-header">
+        <h2>Election Timeline</h2>
+        <p>Click any stage to expand details. Follow the journey from start to finish.</p>
+      </div>
+      <div class="phase-filters" id="phase-filters"></div>
+      <div class="timeline-container" id="timeline-container"></div>
+    </section>
+
+    <!-- CONCEPTS TAB -->
+    <section class="tab-section" id="tab-concepts">
+      <div class="section-header">
+        <h2>Key Concepts</h2>
+        <p>Essential terms and ideas every informed voter should know.</p>
+      </div>
+      <div class="concepts-grid" id="concepts-grid"></div>
+    </section>
+
+    <!-- VOTING SYSTEMS TAB -->
+    <section class="tab-section" id="tab-systems">
+      <div class="section-header">
+        <h2>Voting Systems</h2>
+        <p>How different countries count and translate votes into representation.</p>
+      </div>
+      <div class="systems-grid" id="systems-grid"></div>
+    </section>
+
+    <!-- FAQ TAB -->
+    <section class="tab-section" id="tab-faq">
+      <div class="section-header">
+        <h2>Frequently Asked Questions</h2>
+        <p>Quick answers to the most common election questions.</p>
+      </div>
+      <div class="faq-list" id="faq-list"></div>
+    </section>
+
+    <!-- CHAT TAB -->
+    <section class="tab-section" id="tab-chat">
+      <div class="section-header">
+        <h2>Ask the AI Assistant</h2>
+        <p>Powered by Claude — ask anything about elections, voting, or democracy.</p>
+      </div>
+      <div class="chat-layout">
+        <div class="chat-sidebar">
+          <p class="chat-sidebar-label">Quick questions</p>
+          <div class="quick-questions" id="quick-questions"></div>
+          <div class="chat-note">
+            <strong>Note:</strong> This assistant is non-partisan and provides factual, educational information only.
+          </div>
+        </div>
+        <div class="chat-main">
+          <div class="chat-messages" id="chat-messages"></div>
+          <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Ask about the election process..." autocomplete="off" />
+            <button id="chat-send" onclick="Chat.send()">Send</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="config.js"></script>
+  <script src="data/timeline.js"></script>
+  <script src="data/concepts.js"></script>
+  <script src="data/systems.js"></script>
+  <script src="data/faq.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/concepts.js"></script>
+  <script src="js/systems.js"></script>
+  <script src="js/faq.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/init.js"></script>
+</body>
+</html>
