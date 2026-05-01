@@ -13,7 +13,7 @@ A fully interactive, non-partisan election education app built with vanilla HTML
 | **Key Concepts** | 8 expandable concept cards (electoral college, gerrymandering, etc.) |
 | **Voting Systems** | 4 systems compared with pros/cons (FPTP, PR, RCV, MMP) |
 | **FAQ** | 10 accordion Q&A covering common voter questions |
-| **Ask AI** | Claude-powered chat assistant for any election question |
+| **Ask AI** | GROQ-powered chat assistant for any election question |
 
 ---
 
@@ -39,7 +39,7 @@ election-assistant/
 │   ├── concepts.js         # Concept cards renderer
 │   ├── systems.js          # Voting systems renderer
 │   ├── faq.js              # FAQ accordion renderer
-│   ├── chat.js             # AI chat module (Claude API)
+│   ├── chat.js             # AI chat module (GROQ API)
 │   └── init.js             # Bootstrap — calls all render functions
 │
 └── data/
@@ -102,7 +102,7 @@ To use standalone, add your API key:
 - **CSS3** — Custom properties, Grid, Flexbox, animations
 - **Vanilla JavaScript** — No frameworks or build tools
 - **Google Fonts** — DM Serif Display + DM Sans
-- **Anthropic Claude API** — AI chat assistant
+- **GROQ API** — AI chat assistant
 
 ---
 
